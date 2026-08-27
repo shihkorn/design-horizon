@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Horizon — 設計靈感</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500&display=swap');
+
+  :root{
+    --bg: #FAFAF8;
+    --surface: #FFFFFF;
+    --ink: #1A1A1A;
+    --ink-soft: #888884;
+    --line: #E8E7E4;
+    --accent: #D87F47;
+    --accent-soft: #F5EAE0;
+  }
+  
+  body.dark-mode {
+    --bg: #0F0F0D;
+    --surface: #1A1A18;
+    --ink: #F5F5F3;
+    --ink-soft: #999995;
+    --line: #2A2A26;
+    --accent: #E8A66F;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    min-height:100vh; font-weight:300;
+  }
+
+  /* ── Top bar ─────────────────────── */
+  .topbar{
+    border-bottom: 0.5px solid var(--line);
+    padding: 12px 40px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .topbar-left{
+    font-family:'Montserrat', sans-serif; font-size:10px; font-weight:600;
+    letter-spacing:0.2em; text-transform:uppercase; color:var(--ink-soft);
+  }
+  .topbar-right{
+    font-family:'Inter', sans-serif; font-size:11px; font-weight:300;
+    color:var(--ink-soft); letter-spacing:0.03em;
+  }
+
+  /* ── Wrap & Header ──────────────────── */
+  .wrap{ max-width: 1200px; margin: 0 auto; padding: 0 60px 120px; }
+
+  header{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    padding: 72px 0 56px; border-bottom: 0.5px solid var(--line);
+    flex-wrap:wrap; gap:48px;
+  }
+  .brand .logo{
+    font-family:'Montserrat', sans-serif; font-style:normal; font-weight:800;
+    font-size:56px; line-height:1; letter-spacing:-0.015em;
+    color:var(--ink); margin-bottom:14px; cursor:pointer;
+  }
+  .brand .logo em{
+    font-style:normal; color:var(--accent); font-weight:800;
+  }
+  .brand .tagline{
+    font-family:'Montserrat', sans-serif; font-size:12px; font-weight:500;
+    letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  nav{
+    display:flex; flex-direction:column; align-items:flex-end; gap:8px;
+    padding-bottom:2px;
+  }
+  nav a{
+    font-family:'Montserrat', sans-serif;
+    font-size:12px; font-weight:600; letter-spacing:0.12em;
+    color:var(--ink); text-decoration:none; cursor:pointer;
+    position:relative; padding-bottom:2px;
+    transition: color .25s ease;
+  }
+  nav a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:0.5px;
+    background:var(--accent); transition: width .3s ease;
+  }
+  nav a:hover{ color:var(--accent); }
+  nav a:hover::after{ width:100%; }
+
+  /* ── Section label ────────────────────── */
+  .section-label{
+    font-family:'Montserrat', sans-serif;
+    font-size:11px; font-weight:600; letter-spacing:0.15em;
+    text-transform:uppercase; color:var(--ink-soft);
+    margin-bottom:32px; display:flex; align-items:center; gap:12px;
+  }
+  .section-label::before{
+    content:''; width:20px; height:0.5px; background:var(--accent);
+    flex-shrink:0;
+  }
+
+  /* ── Palette ────────────────────────── */
+  .palette-row{
+    padding:56px 0; border-bottom:0.5px solid var(--line);
+  }
+  .palette{ display:flex; gap:16px; }
+  .swatch{
+    flex:1; display:flex; flex-direction:column;
+    background:var(--surface); cursor:pointer;
+    transition: transform .3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .swatch:hover{ transform: translateY(-8px); }
+  .swatch-color{ height:140px; }
+  .swatch-label{ padding:16px 12px; }
+  .swatch-name{
+    font-family:'Montserrat', sans-serif; font-style:normal; font-weight:600;
+    font-size:13px; color:var(--ink); display:block; margin-bottom:6px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .swatch-hex{
+    font-size:11px; color:var(--ink-soft); font-family:'Inter', monospace;
+    letter-spacing:0.04em; font-weight:300;
+  }
+  .swatch-copied{ font-size:11px; color:var(--accent); display:none; }
+
+  /* ── Wall view: category tiles ──────────── */
+  .wall-section{ padding-top:56px; }
+  .cat-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr);
+    gap:40px;
+  }
+  .cat-card{
+    background:var(--surface);
+    cursor:pointer; display:flex; flex-direction:column;
+    overflow:hidden; transition: opacity .25s ease;
+  }
+  .cat-card:hover{ opacity:0.75; }
+  .cat-card:hover .cat-overlay{ opacity:1; }
+  .cat-visual{
+    aspect-ratio:5/4; display:flex; align-items:flex-end;
+    overflow:hidden; position:relative; padding:24px;
+  }
+  .cat-visual-text{
+    font-family:'Montserrat', sans-serif; font-weight:700; font-size:clamp(36px, 8vw, 64px);
+    line-height:0.95; letter-spacing:-0.02em; text-transform:uppercase;
+    color:rgba(26,26,26,0.12); position:absolute; bottom:-12px; left:20px; right:20px;
+    pointer-events:none; user-select:none; overflow:hidden;
+  }
+  .cat-overlay{
+    position:absolute; inset:0; background:rgba(0,0,0,0);
+    opacity:0; transition:opacity .25s ease;
+  }
+  .cat-body{
+    padding:24px 28px; border-top:0.5px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .cat-name{
+    font-family:'Montserrat', sans-serif; font-size:13px; font-weight:600;
+    letter-spacing:0.12em; text-transform:uppercase;
+    transition:color .25s ease;
+  }
+  .cat-card:hover .cat-name{ color:var(--accent); }
+  .cat-meta{
+    font-size:11px; color:var(--ink-soft); display:flex;
+    align-items:center; gap:6px; font-weight:300;
+  }
+  .cat-arrow{
+    color:var(--accent); font-size:12px; line-height:1;
+    transition:transform .25s ease;
+  }
+  .cat-card:hover .cat-arrow{ transform:translateX(4px); }
+
+  /* ── Detail view ──────────────────────── */
+  .search-section{ display:none; padding-top:48px; }
+  .search-section.active{ display:block; }
+  .search-header{ margin-bottom:40px; }
+  .search-title{
+    font-family:'Montserrat', sans-serif; font-size:42px; font-weight:700;
+    letter-spacing:-0.01em; color:var(--ink); margin-bottom:24px;
+  }
+  .search-box-large{
+    display:flex; align-items:center; gap:12px;
+    border:0.5px solid var(--line); padding:14px 18px;
+    background:var(--surface); margin-bottom:16px;
+    transition: border-color .25s ease;
+  }
+  .search-box-large:focus-within{ border-color:var(--accent); }
+  .search-input-large{
+    border:none; outline:none; font-size:15px; font-weight:300;
+    font-family:'Inter', sans-serif; background:transparent;
+    color:var(--ink); width:100%;
+  }
+  .search-input-large::placeholder{ color:var(--ink-soft); }
+  .search-filters{
+    display:flex; gap:12px;
+  }
+  .filter-select{
+    font-family:'Montserrat', sans-serif; font-size:12px; font-weight:600;
+    letter-spacing:0.1em; text-transform:uppercase;
+    padding:10px 14px; border:0.5px solid var(--line);
+    background:var(--surface); color:var(--ink);
+    cursor:pointer; transition: border-color .25s ease;
+  }
+  .filter-select:focus{ border-color:var(--accent); outline:none; }
+  .search-web-btn{
+    font-family:'Montserrat', sans-serif; font-size:12px; font-weight:600;
+    letter-spacing:0.1em; text-transform:uppercase;
+    padding:10px 16px; border:0.5px solid var(--line);
+    background:var(--surface); color:var(--ink);
+    cursor:pointer; transition: all .25s ease;
+  }
+  .search-web-btn:hover{
+    border-color:var(--accent); color:var(--accent);
+  }
+  .search-subtitle{
+    font-family:'Montserrat', sans-serif; font-size:11px; font-weight:600;
+    letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--ink-soft); margin-bottom:20px; margin-top:32px;
+  }
+  .unsplash-item{
+    background:var(--surface); border:0.5px solid var(--line);
+    overflow:hidden; cursor:pointer; transition: all .25s ease;
+    display:flex; flex-direction:column;
+  }
+  .unsplash-item:hover{
+    border-color:var(--accent); transform: translateY(-2px);
+  }
+  .unsplash-image{
+    width:100%; height:180px; object-fit:cover; background:var(--bg);
+  }
+  .unsplash-info{
+    padding:12px 14px; flex:1; display:flex; flex-direction:column;
+  }
+  .unsplash-author{
+    font-family:'Montserrat', sans-serif; font-size:10px; font-weight:600;
+    letter-spacing:0.1em; color:var(--ink-soft); margin-bottom:4px;
+  }
+  .unsplash-credit{
+    font-size:11px; color:var(--accent); text-decoration:none;
+    transition: color .25s ease;
+  }
+  .unsplash-credit:hover{ color:var(--ink); }
+  .detail-section.active{ display:block; }
+  .wall-section.hidden{ display:none; }
+
+  .back-row{
+    display:inline-flex; align-items:center; gap:6px; margin-bottom:36px;
+    font-family:'Montserrat', sans-serif; font-size:11px; font-weight:600;
+    letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--ink-soft); cursor:pointer;
+    transition:color .25s ease;
+  }
+  .back-row:hover{ color:var(--accent); }
+
+  .detail-header{
+    display:flex; align-items:baseline; gap:28px;
+    border-bottom:0.5px solid var(--line); padding-bottom:20px; margin-bottom:40px;
+  }
+  .detail-title{
+    font-family:'Montserrat', sans-serif; font-style:normal; font-weight:700;
+    font-size:48px; line-height:1.1; letter-spacing:-0.01em; color:var(--ink);
+    flex:1;
+  }
+  .search-row{
+    display:flex; align-items:center; gap:8px;
+    border:0.5px solid var(--line); padding:10px 14px;
+    background:var(--surface);
+    min-width:240px; transition:border-color .25s ease;
+  }
+  .search-row:focus-within{ border-color:var(--accent); }
+  .search-icon{ font-size:13px; color:var(--ink-soft); flex-shrink:0; }
+  .search-row input{
+    border:none; outline:none; font-size:13px; font-weight:300;
+    font-family:'Inter',sans-serif; background:transparent; color:var(--ink);
+    width:160px;
+  }
+  .search-row input::placeholder{ color:var(--ink-soft); }
+
+  /* ── Card grid ────────────────────────── */
+  .grid{
+    display:grid; grid-template-columns:repeat(3, 1fr);
+    gap:40px;
+  }
+  .card{
+    background:var(--surface); display:flex; flex-direction:column;
+    position:relative; overflow:hidden;
+    transition: opacity .25s ease;
+  }
+  .card:hover{ opacity:0.8; }
+  .card::before{
+    content:''; position:absolute; left:0; top:0; bottom:0;
+    width:0; background:var(--accent);
+    transition:width .3s ease; z-index:1;
+  }
+  .card:hover::before{ width:2px; }
+  .card-visual{
+    aspect-ratio:16/9; display:flex; align-items:center;
+    justify-content:center; overflow:hidden; background:var(--bg);
+    min-height:160px;
+  }
+
+  /* Loading indicator */
+  .loading-spinner{
+    display:inline-block; width:24px; height:24px;
+    border:2px solid var(--line); border-top-color:var(--accent);
+    border-radius:50%; animation: spin .8s linear infinite;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+  
+  .loading-message{
+    text-align:center; padding:40px;
+    font-family:'Montserrat', sans-serif; font-size:12px;
+    font-weight:500; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--ink-soft);
+  }
+
+  /* Toast notification */
+  .toast{
+    position:fixed; bottom:32px; right:32px; z-index:1000;
+    background:var(--accent); color:white;
+    padding:12px 20px; border-radius:4px;
+    font-size:12px; font-family:'Montserrat', sans-serif;
+    animation: slideUp .3s ease;
+  }
+  @keyframes slideUp{ from{ opacity:0; transform: translateY(20px); } }
+
+  /* Saved count badge */
+  .saved-count{
+    font-family:'Montserrat', sans-serif; font-size:11px; font-weight:600;
+    letter-spacing:0.1em; color:var(--accent); margin-bottom:24px;
+  }
+  .card-body{ padding:24px 28px 28px; }
+  .card-tag{
+    font-family:'Montserrat', sans-serif; font-size:10px; font-weight:600;
+    text-transform:uppercase; letter-spacing:0.15em;
+    margin-bottom:16px; display:block;
+  }
+  .card-tag.graphic{ color: #C8553D; }
+  .card-tag.digital{ color: #2F6F5E; }
+  .card-tag.uiux{ color: #5B4B8A; }
+  .card-tag.color{ color: #A8731F; }
+  .card-tag.inspiration{ color: #3B5F8F; }
+  .card-title-link{ text-decoration:none; color:inherit; display:block; }
+  .card-title{
+    font-size:15px; line-height:1.7; margin-bottom:18px; color:var(--ink);
+    font-weight:400; transition:color .25s ease;
+  }
+  .card-title-link:hover .card-title{ color:var(--accent); }
+  .card-foot{
+    display:flex; align-items:center; justify-content:space-between;
+    border-top:0.5px solid var(--line); padding:20px 28px 0; margin-top:8px;
+  }
+  .card-source{
+    font-family:'Montserrat', sans-serif; font-size:11px; font-weight:600;
+    text-transform:uppercase; letter-spacing:0.12em; color:var(--ink-soft);
+  }
+  .save-btn{
+    border:none; background:none; cursor:pointer;
+    font-size:16px; color:var(--ink-soft); padding:2px 4px; line-height:1;
+    transition:color .25s ease;
+  }
+  .save-btn:hover, .save-btn.saved{ color:var(--accent); }
+
+  .empty{
+    text-align:center; padding:80px 0; color:var(--ink-soft);
+    font-size:13px; grid-column:1 / -1; background:var(--surface);
+    font-family:'Montserrat', sans-serif; text-transform:uppercase;
+    letter-spacing:0.12em; font-weight:400;
+  }
+
+  footer{
+    text-align:center; margin-top:80px; padding-top:28px;
+    border-top:0.5px solid var(--line);
+    font-family:'Montserrat', sans-serif; font-size:10px; font-weight:600;
+    letter-spacing:0.15em; text-transform:uppercase; color:var(--ink-soft);
+  }
+
+  @media (max-width:820px){
+    .grid, .cat-grid{ grid-template-columns:repeat(2, 1fr); gap:32px; }
+    nav{ flex-direction:row; flex-wrap:wrap; justify-content:flex-end; gap:12px; }
+    header{ gap:28px; padding: 52px 0 40px; }
+    .wrap{ padding:0 40px 80px; }
+    .brand .logo{ font-size:40px; }
+    .detail-title{ font-size:36px; }
+    .detail-header{ gap:16px; }
+  }
+  @media (max-width:520px){
+    .grid, .cat-grid{ grid-template-columns:1fr; gap:24px; }
+    .palette{ gap:10px; }
+    .wrap{ padding:0 24px 60px; }
+    .topbar{ padding: 10px 24px; }
+    header{ padding: 40px 0 32px; }
+  }
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span class="topbar-left">Design Horizon</span>
+  <span class="topbar-right" id="topbarDate"></span>
+</div>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="logo" id="logoHome">Design <em>Horizon</em></div>
+      <div class="tagline">全球設計趨勢 · 配色 · 作品靈感</div>
+    </div>
+    <nav id="navLinks">
+      <a data-cat="graphic">平面設計</a>
+      <a data-cat="digital">digital</a>
+      <a data-cat="uiux">ui / ux</a>
+      <a data-cat="color">配色趨勢</a>
+      <a data-cat="inspiration">設計靈感</a>
+      <a id="darkModeToggle" style="cursor:pointer;">🌙 深色</a>
+      <a id="showSavedBtn" style="cursor:pointer;">♥ 收藏</a>
+      <a id="searchBtn" style="cursor:pointer;">🔍 搜尋</a>
+    </nav>
+  </header>
+
+  <div class="palette-row">
+    <div class="section-label">2026 年流行配色</div>
+    <div class="palette" id="palette"></div>
+  </div>
+
+  <!-- WALL VIEW: category overview -->
+  <div class="wall-section" id="wallSection">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:32px;">
+      <div class="section-label">靈感牆</div>
+      <button id="randomBtn" style="border:none; background:var(--accent); color:white; padding:8px 16px; font-family:'Inter',sans-serif; font-size:12px; font-weight:400; letter-spacing:0.08em; cursor:pointer; transition:opacity .25s ease;">✨ 隨機靈感</button>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+
+  <!-- SEARCH VIEW -->
+  <div class="search-section" id="searchSection">
+    <div class="search-header">
+      <h1 class="search-title">搜尋靈感</h1>
+      <div class="search-box-large">
+        <input type="text" id="searchInput2" placeholder="輸入關鍵字搜尋所有內容…" class="search-input-large">
+      </div>
+      <div class="search-filters">
+        <select id="categoryFilter" class="filter-select">
+          <option value="">所有分類</option>
+          <option value="graphic">平面設計</option>
+          <option value="digital">digital</option>
+          <option value="uiux">ui / ux</option>
+          <option value="color">配色趨勢</option>
+          <option value="inspiration">設計靈感</option>
+        </select>
+        <button id="searchWebBtn" class="search-web-btn">🌐 搜尋全網</button>
+        <button id="searchUnsplashBtn" class="search-web-btn">📸 搜尋圖片</button>
+      </div>
+    </div>
+    
+    <!-- Local results -->
+    <div id="localResultsSection" style="display:none;">
+      <div class="search-subtitle">本地內容</div>
+      <div id="searchResults" class="grid"></div>
+    </div>
+    
+    <!-- Unsplash results -->
+    <div id="unsplashResultsSection" style="display:none;">
+      <div class="search-subtitle">設計圖片 (Unsplash)</div>
+      <div id="unsplashResults" class="grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;"></div>
+    </div>
+    
+    <!-- No results -->
+    <div id="noResultsSection" style="display:none;">
+      <div class="search-no-results">輸入關鍵字開始搜尋</div>
+    </div>
+  </div>
+
+  <!-- DETAIL VIEW: items within a category -->
+  <div class="detail-section" id="detailSection">
+    <div class="back-row" id="backBtn">← 返回靈感牆</div>
+    <div class="detail-header">
+      <div class="detail-title" id="detailTitle"></div>
+      <div class="search-row">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" placeholder="搜尋…">
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <footer>Design Horizon · 個人設計靈感工具原型</footer>
+</div>
+
+<script>
+const categories = [
+  {key:"graphic", label:"平面設計", bg:"#F1DCD3", fg:"#C8553D",
+   icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`,
+   feeds:["https://www.creativeboom.com/feed", "http://www.logonews.cn/feed", "https://designweek.co.uk/feed", "https://core77.com/blog/rss.xml", "https://dezeen.com/feed"]},
+  {key:"digital", label:"digital", bg:"#DCE6E2", fg:"#2F6F5E",
+   icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
+   feeds:["https://www.awwwards.com/blog/feed", "https://webflow.com/blog/rss.xml", "https://onepagelove.com/feed", "https://designshack.net/feed"]},
+  {key:"uiux", label:"ui / ux", bg:"#E3DCEF", fg:"#5B4B8A",
+   icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>`,
+   feeds:["https://www.siteinspire.com/websites/feed", "https://onepagelove.com/feed", "https://www.smashingmagazine.com/feed/"]},
+  {key:"color", label:"配色趨勢", bg:"#F4E6D2", fg:"#A8731F",
+   icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg>`,
+   feeds:["https://feeds.feedburner.com/TheDieline", "https://designweek.co.uk/feed"]},
+  {key:"inspiration", label:"設計靈感", bg:"#D4E3F7", fg:"#3B5F8F",
+   icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="9" cy="10" r="1"/><circle cx="12" cy="10" r="1"/><circle cx="15" cy="10" r="1"/></svg>`,
+   feeds:["https://abduzeedo.com/rss.xml", "https://designshack.net/feed"]},
+];
+
+// 排除這些關鍵字出現在標題中的文章(硬體開箱、促銷購物、或跟視覺設計無關的產業/人事新聞)
+const OFF_TOPIC_KEYWORDS = [
+  // 硬體/促銷
+  "monitor","laptop","headphone","earbud","webcam","keyboard","mouse","smart glasses",
+  "deal","discount","% off","sale","coupon","price drop","black friday",
+  "cyber monday","save $","save £","buy now","best price","amazon prime",
+  // 業界人事新聞
+  "appoints","appointed","named as","wins the account","wins account","acquires",
+  "acquisition","promotes","steps down","retires","joins as","hires","merger",
+  // 求職/職涯
+  "land an interview","job hunt","layoff","laid off","job search","get hired",
+  "resume","cover letter","salary negotiation","linkedin","finding a job",
+  // 商業/運營(產品經理常見題材)
+  "growth hacking","conversion rate","revenue","user acquisition","kpi","okr",
+  "go-to-market","b2b","b2c","monetization","product market fit","churn rate",
+  // 廣告行業新聞(與廣告版型無關)
+  "advertising agency","brand strategy","marketing campaign","client wins","account news",
+  "cmo appoints","chief marketing officer","advertising exec","agency merger",
+  "brand partnerships","sponsorship deal","media buying","programmatic trend",
+  "advertising spend","budget allocation","market share",
+  // 其他行業新聞
+  "tech news","startup funding","vc investment","crypto","nft","blockchain",
+  "social media platform","facebook","instagram","tiktok","snapchat",
+  // UI/UX 中的非介面設計內容
+  "illustration","poster","packaging","print design","branding","logo","typography",
+  "photography","photographer","portrait","landscape","street art","mural",
+  "graphic design","motion graphics","animation","3d model","character design",
+  "book design","editorial design","magazine layout",
+];
+function extractFirstImage(html){
+  if (!html) return '';
+  
+  // 嘗試 media:content
+  const mediaMatch = html.match(/<media:content[^>]*url=["']([^"']+)["']/i);
+  if (mediaMatch) return mediaMatch[1];
+  
+  // 嘗試 media:thumbnail
+  const thumbMatch = html.match(/<media:thumbnail[^>]*url=["']([^"']+)["']/i);
+  if (thumbMatch) return thumbMatch[1];
+  
+  // 嘗試標準 img src
+  const matches = [...html.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)];
+  for (const m of matches){
+    const src = m[1];
+    if (/feedburner\.com|feedsportal|stat\?|1x1|pixel\.|transparent|spacer|blank|gravatar|avatar/i.test(src)) continue;
+    return src;
+  }
+  return '';
+}
+
+function generateThumbnailUrl(articleUrl){
+  // 如果 RSS 沒有提供縮圖,用微網頁截圖服務生成
+  if (!articleUrl) return '';
+  // 使用免費的 microlink 服務生成縮圖
+  return `https://api.microlink.io/?url=${encodeURIComponent(articleUrl)}&screenshot=true&viewport.width=1024&viewport.height=768`;
+}
+function isOffTopic(title){
+  const t = (title || "").toLowerCase();
+  return OFF_TOPIC_KEYWORDS.some(k => t.includes(k));
+}
+
+// 固定參考卡片(不隨RSS即時更新,手動挑選的版型參考範例)
+const staticItems = [];
+
+const fallbackItems = [
+  {id:1, cat:"graphic", glyph:"Aa", bg:"#F1DCD3", fg:"#C8553D", title:"2026 二十大平面設計趨勢:從 AI 協作到復古未來主義", source:"Digital Synopsis", tag:"文章", url:"https://digitalsynopsis.com/design/graphic-design-trends-2026/"},
+  {id:2, cat:"graphic", glyph:"✎", bg:"#F1DCE4", fg:"#A8456B", title:"設計師們已經看膩的 10 種 2026 趨勢:Bento Grid 與 Y2K 風格反思", source:"Creative Boom", tag:"文章", url:"https://www.creativeboom.com/insight/10-trends-creatives-are-so-over-in-2026/"},
+  {id:3, cat:"graphic", glyph:"卡", bg:"#F3E2DC", fg:"#A85B3A", title:"復古龐克與中世紀符號學:2026 平面設計的懷舊浪潮", source:"Sessions College", tag:"文章", url:"https://www.sessions.edu/notes-on-design/discover-the-hottest-graphic-design-trends/"},
+  {id:15, cat:"graphic", glyph:"織", bg:"#F4E6D2", fg:"#A8731F", title:"VistaPrint 2026 十大平面設計趨勢:觸感工藝與民俗圖紋復興", source:"VistaPrint", tag:"文章", url:"https://www.vistaprint.com/hub/graphic-design-trends"},
+  {id:16, cat:"graphic", glyph:"白", bg:"#E4EEDC", fg:"#5C8438", title:"2026 設計趨勢精選:白色留白美學與 AI 協作下的人性筆觸", source:"Behance", tag:"作品集", url:"https://www.behance.net/gallery/239027109/Design-Trends-2026"},
+
+  {id:4, cat:"digital", glyph:"◧", bg:"#DCE6E2", fg:"#2F6F5E", title:"2026 網頁設計趨勢:3D 沉浸式體驗與高飽和配色回歸", source:"Figma", tag:"網頁", url:"https://www.figma.com/resource-library/web-design-trends/"},
+  {id:5, cat:"digital", glyph:"≈", bg:"#DDE3F0", fg:"#3E5A99", title:"Adobe 2026 創意趨勢預測:科技演進與真實人性的拉鋸", source:"Adobe Express", tag:"文章", url:"https://www.adobe.com/express/learn/blog/design-trends-2026"},
+  {id:6, cat:"digital", glyph:"●", bg:"#E4EEDC", fg:"#5C8438", title:"Canva 2026 設計趨勢:觸感質地與地域文化美學的混搭", source:"Canva", tag:"文章", url:"https://www.canva.com/design-trends/"},
+  {id:17, cat:"digital", glyph:"亂", bg:"#F1DCE4", fg:"#A8456B", title:"2026 設計趨勢觀察:反叛、不完美與手感的回歸", source:"Lindsay Marsh", tag:"文章", url:"https://lindsaymarsh.substack.com/p/design-trends-2026-imperfection-rebellion"},
+  {id:18, cat:"digital", glyph:"格", bg:"#EAE2F3", fg:"#6B4F9A", title:"2026 平面設計趨勢看板:從像素藝術到霓虹復古未來主義", source:"Pinterest / Zeka Design", tag:"靈感板", url:"https://es.pinterest.com/zeka_design/graphic-design-trends-2026/"},
+
+  {id:7, cat:"uiux", glyph:"▦", bg:"#E3DCEF", fg:"#5B4B8A", title:"2026 UI 設計七大趨勢:AI 協作介面與柔和空間化設計", source:"Tubik Studio", tag:"ui", url:"https://blog.tubikstudio.com/ui-design-trends-2026/"},
+  {id:8, cat:"uiux", glyph:"▥", bg:"#DCEAF3", fg:"#3A6FA8", title:"Liquid Glass 與情境式導覽:2026 年 UI/UX 十大趨勢", source:"Orizon", tag:"ui", url:"https://www.orizon.co/blog/10-ui-ux-trends-that-will-shape-2026"},
+  {id:9, cat:"uiux", glyph:"▦", bg:"#F1E7D2", fg:"#A87B1F", title:"NN/Group:2026 年 UX 產業現況與 AI 信任挑戰", source:"NN/Group", tag:"研究", url:"https://www.nngroup.com/articles/state-of-ux-2026/"},
+  {id:19, cat:"uiux", glyph:"框", bg:"#DDE3F0", fg:"#3E5A99", title:"2026 UX/UI 趨勢:Bento Grid、情緒自適應介面與電子龐克色彩", source:"Medium", tag:"ui", url:"https://medium.com/@tanmayvatsa1507/2026-ux-ui-design-trends-that-will-be-everywhere-0cb83b572319"},
+  {id:20, cat:"uiux", glyph:"調", bg:"#F3E2DC", fg:"#A85B3A", title:"100 位設計師調查:2026 年 UX 趨勢的興衰與 AI 採用現況", source:"Lyssna", tag:"研究", url:"https://www.lyssna.com/blog/ux-design-trends/"},
+  {id:21, cat:"uiux", glyph:"靜", bg:"#DCE6E2", fg:"#2F6F5E", title:"平靜介面當道:2026 年 UX/UI 設計告別視覺戲劇化", source:"Envato", tag:"文章", url:"https://elements.envato.com/learn/ux-ui-design-trends"},
+
+  {id:10, cat:"color", glyph:"●", bg:"#F4E6D2", fg:"#A8731F", title:"Pantone 2026 年度色「Cloud Dancer」:寧靜白色調的回歸", source:"CNN Style", tag:"配色", url:"https://www.cnn.com/2025/12/04/style/pantone-color-of-the-year-2026-intl-scli"},
+  {id:11, cat:"color", glyph:"●", bg:"#EAE2F3", fg:"#6B4F9A", title:"2026 配色趨勢:Transformative Teal 與自然大地色系並行", source:"Wunderlabel", tag:"配色", url:"https://wunderlabel.com/en-gb/blog/p/colour-trends-2026-uk/"},
+  {id:22, cat:"color", glyph:"雲", bg:"#F1DCD3", fg:"#C8553D", title:"NPR 報導:Pantone 首度選擇白色作為年度色的原因", source:"NPR", tag:"配色", url:"https://www.npr.org/2025/12/04/nx-s1-5632651/pantones-color-of-the-year-2026-white"},
+  {id:23, cat:"color", glyph:"裳", bg:"#E3DCEF", fg:"#5B4B8A", title:"2026 年代表色如何席捲時尚圈:Cloud Dancer 的穿搭運用", source:"Who What Wear", tag:"配色", url:"https://www.whowhatwear.com/fashion/trends/pantone-color-of-the-year-cloud-dancer"},
+
+  {id:12, cat:"ad", glyph:"▭", bg:"#EAE2F3", fg:"#6B4F9A", title:"2026 手機橫幅廣告尺寸與版型設計指南", source:"Z2A Digital", tag:"廣告版型", url:"https://www.z2adigital.com/blog-content/mobile-banner-ad-sizes-in-2026"},
+  {id:13, cat:"ad", glyph:"▤", bg:"#F3E2DC", fg:"#A85B3A", title:"13 個原生廣告經典案例:如何讓廣告融入內容情境", source:"SmartyAds", tag:"廣告版型", url:"https://smartyads.com/blog/native-ads-example"},
+  {id:14, cat:"ad", glyph:"▥", bg:"#DCEAF3", fg:"#3A6FA8", title:"原生風格橫幅廣告版位優化,eCPM 可提升 40-80%", source:"AdReact", tag:"廣告版型", url:"https://adreact.com/blog/banner-ad-optimization-mobile-apps/"},
+  {id:24, cat:"ad", glyph:"混", bg:"#F4E6D2", fg:"#A8731F", title:"橫幅、插頁、原生廣告:2026 混合廣告策略完整指南", source:"Yango Ads", tag:"廣告版型", url:"https://yango-ads.com/blog/mobile-banner-ads"},
+  {id:25, cat:"ad", glyph:"簡", bg:"#DCE6E2", fg:"#2F6F5E", title:"2026 橫幅廣告設計:簡單明確才是致勝關鍵", source:"SeekNext", tag:"廣告版型", url:"https://seeknext.com/banner-ad-design-best-practices-for-2026what-makes-a-good-banner-ad/"},
+];
+
+const palette = [
+  {hex:"#EDE8DF", name:"Cloud Dancer"},
+  {hex:"#2E8B7A", name:"Transformative Teal"},
+  {hex:"#C96A3D", name:"Terra Ember"},
+  {hex:"#7D9B6A", name:"Matcha Sage"},
+  {hex:"#7068A0", name:"Silhouette"},
+];
+
+const paletteEl = document.getElementById('palette');
+palette.forEach(p => {
+  const sw = document.createElement('div');
+  sw.className = 'swatch';
+  sw.title = '點擊複製色碼 ' + p.hex;
+  sw.innerHTML = `
+    <div class="swatch-color" style="background:${p.hex};"></div>
+    <div class="swatch-label">
+      <span class="swatch-name">${p.name}</span>
+      <span class="swatch-hex">${p.hex}</span>
+      <span class="swatch-copied">已複製 ✓</span>
+    </div>`;
+  sw.addEventListener('click', () => {
+    navigator.clipboard?.writeText(p.hex).catch(()=>{});
+    
+    // Toast notification
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = `已複製 ${p.hex}`;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 1500);
+    
+    // Visual feedback
+    sw.style.transform = 'scale(0.98)';
+    setTimeout(() => sw.style.transform = '', 150);
+  });
+  paletteEl.appendChild(sw);
+});
+
+// ===== Dark Mode =====
+const darkModeToggle = document.getElementById('darkModeToggle');
+const savedDarkMode = localStorage.getItem('design_horizon_dark') === 'true';
+if(savedDarkMode) document.body.classList.add('dark-mode');
+if(darkModeToggle) darkModeToggle.addEventListener('click', () => {
+  document.body.classList.toggle('dark-mode');
+  localStorage.setItem('design_horizon_dark', document.body.classList.contains('dark-mode'));
+  darkModeToggle.textContent = document.body.classList.contains('dark-mode') ? '☀️ 亮色' : '🌙 深色';
+});
+if(savedDarkMode && darkModeToggle) darkModeToggle.textContent = '☀️ 亮色';
+
+// ===== Global Search =====
+let allSearchableItems = []; // 所有可搜尋的項目
+
+function addToSearchIndex(items, catKey){
+  items.forEach(item => {
+    allSearchableItems.push({
+      ...item,
+      cat: catKey,
+      catLabel: categories.find(c => c.key === catKey)?.label || catKey
+    });
+  });
+}
+
+function performSearch(query, catFilter){
+  const q = query.trim().toLowerCase();
+  
+  // 隱藏所有結果區
+  document.getElementById('localResultsSection').style.display = 'none';
+  document.getElementById('unsplashResultsSection').style.display = 'none';
+  document.getElementById('noResultsSection').style.display = 'none';
+  
+  if (!q) {
+    document.getElementById('noResultsSection').style.display = 'block';
+    return;
+  }
+
+  let results = allSearchableItems.filter(item => {
+    const titleMatch = item.title.toLowerCase().includes(q);
+    const sourceMatch = item.source.toLowerCase().includes(q);
+    const catMatch = !catFilter || item.cat === catFilter;
+    return (titleMatch || sourceMatch) && catMatch;
+  });
+
+  if (results.length > 0) {
+    document.getElementById('localResultsSection').style.display = 'block';
+    renderSearchResults(results);
+  }
+}
+
+function renderSearchResults(results){
+  const grid = document.getElementById('searchResults');
+  grid.innerHTML = '';
+
+  results.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const isSaved = savedIds.includes(String(item.id));
+    const cat = categories.find(c => c.key === item.cat);
+    const visualImg = item.thumbnail || '';
+    
+    let tagClass = 'card-tag';
+    if(item.cat) tagClass += ` ${item.cat}`;
+    
+    card.innerHTML = `
+      <div class="card-visual" style="padding:0; overflow:hidden;">${visualImg ? `<img src="${visualImg}" alt="" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.background='${cat ? cat.bg : '#eee'}';this.parentElement.style.display='flex';this.parentElement.style.alignItems='center';this.parentElement.style.justifyContent='center';this.remove();">` : `<div style="width:100%;height:100%;background:${cat ? cat.bg : '#eee'};display:flex;align-items:center;justify-content:center;color:${cat ? cat.fg : '#999'}">${cat ? cat.icon : '🎨'}</div>`}</div>
+      <div class="card-body">
+        <span class="${tagClass}">${item.catLabel}</span>
+        <a href="${item.url}" target="_blank" rel="noopener" class="card-title-link"><p class="card-title">${item.title}</p></a>
+        <div class="card-foot">
+          <span class="card-source">${item.source}</span>
+          <button class="save-btn ${isSaved ? 'saved' : ''}" data-id="${item.id}" aria-label="收藏">${isSaved ? '♥' : '♡'}</button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  grid.querySelectorAll('.save-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = String(btn.getAttribute('data-id'));
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(i => i !== id);
+        btn.classList.remove('saved');
+        btn.textContent = '♡';
+      } else {
+        savedIds.push(id);
+        btn.classList.add('saved');
+        btn.textContent = '♥';
+      }
+      saveMem();
+    });
+  });
+}
+
+// Search web on Google
+async function searchUnsplash(query){
+  if (!query.trim()) return;
+  
+  const resultsDiv = document.getElementById('unsplashResults');
+  resultsDiv.innerHTML = '<div class="search-no-results">搜尋中…</div>';
+  document.getElementById('unsplashResultsSection').style.display = 'block';
+  document.getElementById('localResultsSection').style.display = 'none';
+  
+  try {
+    // Unsplash API (無需授權,有公開的搜尋端點)
+    const res = await fetch(`https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&client_id=YOUR_UNSPLASH_KEY&per_page=12&orientation=landscape`);
+    
+    // 如果沒有配置 API key,使用 Bing Image Search 的簡單替代方案
+    if (!res.ok) {
+      resultsDiv.innerHTML = '<div class="search-no-results">開啟 Google 圖片搜尋</div>';
+      window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(query)}`, '_blank');
+      return;
+    }
+    
+    const data = await res.json();
+    if (!data.results || data.results.length === 0) {
+      resultsDiv.innerHTML = '<div class="search-no-results">找不到圖片</div>';
+      return;
+    }
+    
+    resultsDiv.innerHTML = '';
+    data.results.forEach(photo => {
+      const item = document.createElement('a');
+      item.href = photo.links.html;
+      item.target = '_blank';
+      item.className = 'unsplash-item';
+      item.innerHTML = `
+        <img src="${photo.urls.small}" alt="${photo.alt_description}" class="unsplash-image" onerror="this.src='https://via.placeholder.com/280x180?text=Image'">
+        <div class="unsplash-info">
+          <div class="unsplash-author">by ${photo.user.name}</div>
+          <a href="${photo.links.html}" target="_blank" class="unsplash-credit">View on Unsplash →</a>
+        </div>`;
+      resultsDiv.appendChild(item);
+    });
+  } catch (err) {
+    console.error('Unsplash 搜尋失敗:', err);
+    // Fallback: 開啟 Google 圖片搜尋
+    resultsDiv.innerHTML = '<div class="search-no-results">開啟 Google 圖片搜尋</div>';
+    window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(query)}`, '_blank');
+  }
+}
+
+// Search web on Google (quick link)
+function searchOnGoogle(query){
+  if (!query.trim()) return;
+  window.open(`https://www.google.com/search?q=design%20${encodeURIComponent(query)}`, '_blank');
+}
+
+if(searchBtn) searchBtn.addEventListener('click', () => {
+  if(viewingMode !== 'search') {
+    viewingMode = 'search';
+    document.getElementById('wallSection').style.display = 'none';
+    document.getElementById('detailSection').classList.remove('active');
+    document.getElementById('searchSection').classList.add('active');
+    searchInput2.focus();
+  } else {
+    viewingMode = 'wall';
+    document.getElementById('wallSection').style.display = '';
+    document.getElementById('searchSection').classList.remove('active');
+  }
+});
+
+if(searchInput2) searchInput2.addEventListener('input', (e) => {
+  const catFilter = categoryFilter.value;
+  performSearch(e.target.value, catFilter);
+});
+
+if(categoryFilter) categoryFilter.addEventListener('change', () => {
+  const query = searchInput2.value;
+  performSearch(query, categoryFilter.value);
+});
+
+if(searchWebBtn) searchWebBtn.addEventListener('click', () => {
+  searchOnGoogle(searchInput2.value);
+});
+
+if(searchUnsplashBtn) searchUnsplashBtn.addEventListener('click', () => {
+  searchUnsplash(searchInput2.value);
+});
+let viewingMode = 'wall'; // 'wall', 'saved'
+if(showSavedBtn) showSavedBtn.addEventListener('click', () => {
+  if(viewingMode === 'wall') {
+    viewingMode = 'saved';
+    document.getElementById('wallSection').style.display = 'none';
+    document.getElementById('detailSection').classList.add('active');
+    document.getElementById('detailTitle').textContent = '我的收藏';
+    document.getElementById('backBtn').style.display = 'flex';
+    const savedItems = fallbackItems.filter(i => savedIds.includes(String(i.id)));
+    renderGrid(savedItems, true);
+  }
+});
+
+// ===== Random Inspiration =====
+const randomBtn = document.getElementById('randomBtn');
+if(randomBtn) randomBtn.addEventListener('click', () => {
+  const catKeys = categories.map(c => c.key);
+  const randomCat = catKeys[Math.floor(Math.random() * catKeys.length)];
+  clickCategory(randomCat);
+});
+
+function clickCategory(catKey){
+  currentCat = catKey;
+  const cat = categories.find(c => c.key === catKey);
+  if(!cat) return;
+  document.getElementById('wallSection').classList.add('hidden');
+  document.getElementById('detailSection').classList.add('active');
+  document.getElementById('detailTitle').textContent = cat.label;
+  viewingMode = 'detail';
+  
+  if(liveCache[catKey]) {
+    renderGrid(liveCache[catKey], false);
+  } else {
+    renderGrid([], false);
+    fetchCategoryFeed(catKey);
+  }
+}
+
+// Topbar date
+const _now = new Date();
+const _dateStr = _now.toLocaleDateString('zh-TW', {year:'numeric', month:'long', day:'numeric'});
+if(document.getElementById('topbarDate')) document.getElementById('topbarDate').textContent = _dateStr;
+
+let savedIds = [];
+try { savedIds = JSON.parse(localStorage.getItem('design_horizon_saved') || '[]'); } catch(e) { savedIds = []; }
+function persistSaved(){
+  try { localStorage.setItem('design_horizon_saved', JSON.stringify(savedIds)); } catch(e) {}
+}
+
+// Render category tiles on the wall
+const catGrid = document.getElementById('catGrid');
+categories.forEach(cat => {
+  const tile = document.createElement('div');
+  tile.className = 'cat-card';
+  tile.innerHTML = `
+    <div class="cat-visual" style="background:${cat.bg};">
+      <div class="cat-overlay"></div>
+      <div class="cat-visual-text">${cat.label}</div>
+    </div>
+    <div class="cat-body">
+      <span class="cat-name">${cat.label}</span>
+      <div class="cat-meta"><span>即時更新</span><span class="cat-arrow">→</span></div>
+    </div>`;
+  tile.addEventListener('click', () => openCategory(cat.key));
+  catGrid.appendChild(tile);
+});
+
+let currentCat = null;
+let currentQuery = '';
+const liveCache = {}; // catKey -> array of items already fetched this session
+
+function openCategory(catKey){
+  currentCat = catKey;
+  currentQuery = '';
+  document.getElementById('searchInput').value = '';
+  const cat = categories.find(c => c.key === catKey);
+  document.getElementById('detailTitle').textContent = cat ? cat.label : '全部靈感';
+  document.getElementById('wallSection').classList.add('hidden');
+  document.getElementById('detailSection').classList.add('active');
+
+  if (liveCache[catKey]){
+    renderGrid(liveCache[catKey], false);
+  } else {
+    renderGrid([], true); // show loading state
+    fetchCategoryFeed(catKey);
+  }
+}
+
+function closeCategory(){
+  currentCat = null;
+  document.getElementById('wallSection').classList.remove('hidden');
+  document.getElementById('detailSection').classList.remove('active');
+}
+
+async function fetchOneFeed(feedUrl, catKey, sourceIndex){
+  const apiUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feedUrl);
+  const res = await fetch(apiUrl);
+  if (!res.ok) throw new Error('network error: ' + feedUrl);
+  const data = await res.json();
+  if (data.status !== 'ok' || !data.items || data.items.length === 0) throw new Error('empty feed: ' + feedUrl);
+
+  const ONE_MONTH_MS = 60 * 24 * 60 * 60 * 1000;
+  const now = Date.now();
+  return data.items
+    .filter(it => !isOffTopic(it.title))
+    .filter(it => {
+      if (!it.pubDate) return true; // 沒有日期資訊的文章先保留,不直接濾掉
+      const t = new Date(it.pubDate).getTime();
+      return isNaN(t) ? true : (now - t) <= ONE_MONTH_MS;
+    })
+    .map((it, idx) => ({
+      id: 'live-' + catKey + '-' + sourceIndex + '-' + idx,
+      title: it.title || '(無標題)',
+      url: it.link,
+      source: (data.feed && data.feed.title) ? data.feed.title : '',
+      pubDate: it.pubDate || '',
+      thumbnail: it.thumbnail || (it.enclosure && it.enclosure.link) || extractFirstImage(it.content || it.description) || generateThumbnailUrl(it.link) || ''
+    }));
+}
+
+async function fetchCategoryFeed(catKey){
+  const cat = categories.find(c => c.key === catKey);
+  if (!cat) return;
+  try {
+    const results = await Promise.allSettled(
+      (cat.feeds || []).map((url, i) => fetchOneFeed(url, catKey, i))
+    );
+
+    let merged = [];
+    results.forEach(r => {
+      if (r.status === 'fulfilled') merged = merged.concat(r.value);
+    });
+
+    if (merged.length === 0) throw new Error('all feeds failed or filtered out');
+
+    // 依發布時間排序(新到舊),沒有日期的排在後面
+    merged.sort((a, b) => {
+      const ta = a.pubDate ? new Date(a.pubDate).getTime() : 0;
+      const tb = b.pubDate ? new Date(b.pubDate).getTime() : 0;
+      return tb - ta;
+    });
+
+    const liveItems = merged.slice(0, 30).map(it => ({
+      ...it,
+      tag: cat.label,
+      source: it.source || cat.label
+    }));
+
+    const pinned = staticItems.filter(i => i.cat === catKey);
+    const combined = pinned.concat(liveItems);
+
+    liveCache[catKey] = combined;
+    addToSearchIndex(combined, catKey); // 加入搜尋索引
+    if (currentCat === catKey){
+      renderGrid(combined, false);
+    }
+  } catch (err) {
+    console.log('即時抓取失敗,改用離線備用內容:', err);
+    const pinned = staticItems.filter(i => i.cat === catKey);
+    const fallback = pinned.concat(fallbackItems.filter(i => i.cat === catKey));
+    liveCache[catKey] = fallback;
+    addToSearchIndex(fallback, catKey); // 加入搜尋索引
+    if (currentCat === catKey){
+      renderGrid(fallback, false, true);
+    }
+  }
+}
+
+function renderGrid(sourceItems, loading, isFallback){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+
+  if (loading){
+    grid.innerHTML = '<div class="loading-message"><div class="loading-spinner"></div><div style="margin-top:12px;">正在抓取最新內容…</div></div>';
+    grid.style.gridColumn = '1 / -1';
+    return;
+  }
+
+  if (isFallback){
+    const note = document.createElement('div');
+    note.className = 'empty';
+    note.style.gridColumn = '1 / -1';
+    note.style.padding = '0 0 16px';
+    note.style.textAlign = 'left';
+    note.textContent = '⚠ 即時抓取失敗(可能是離線開啟此檔案,或來源暫時無法連線),目前顯示離線備用內容。';
+    grid.appendChild(note);
+  }
+
+  const q = currentQuery.trim().toLowerCase();
+  const filtered = sourceItems.filter(i => {
+    const qOk = !q || i.title.toLowerCase().includes(q) || i.source.toLowerCase().includes(q);
+    return qOk;
+  });
+
+  if (filtered.length === 0){
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.textContent = '找不到符合的靈感,換個關鍵字試試。';
+    grid.appendChild(empty);
+    return;
+  }
+
+  const cat = categories.find(c => c.key === currentCat);
+
+  filtered.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const isSaved = savedIds.includes(String(item.id));
+    const visualImg = item.thumbnail || (cat ? cat.img : '');
+    
+    // 分類配色 tag
+    let tagClass = 'card-tag';
+    if(currentCat) tagClass += ` ${currentCat}`;
+    
+    card.innerHTML = `
+      <div class="card-visual" style="padding:0; overflow:hidden;">${visualImg ? `<img src="${visualImg}" alt="" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.style.background='${cat ? cat.bg : '#eee'}';this.remove();">` : `<div style="width:100%;height:100%;background:${cat ? cat.bg : '#eee'};display:flex;align-items:center;justify-content:center;color:${cat ? cat.fg : '#999'}">${cat ? cat.icon : ''}</div>`}</div>
+      <div class="card-body">
+        <span class="${tagClass}">${item.tag}</span>
+        <a href="${item.url}" target="_blank" rel="noopener" class="card-title-link"><p class="card-title">${item.title}</p></a>
+        <div class="card-foot">
+          <span class="card-source">${item.source}</span>
+          <button class="save-btn ${isSaved ? 'saved' : ''}" data-id="${item.id}" aria-label="收藏">${isSaved ? '♥' : '♡'}</button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  grid.querySelectorAll('.save-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = String(btn.dataset.id);
+      if (savedIds.includes(id)){
+        savedIds = savedIds.filter(x => x !== id);
+        btn.classList.remove('saved');
+        btn.textContent = '♡';
+      } else {
+        savedIds.push(id);
+        btn.classList.add('saved');
+        btn.textContent = '♥';
+      }
+      persistSaved();
+    });
+  });
+}
+
+document.getElementById('backBtn').addEventListener('click', closeCategory);
+document.getElementById('logoHome').addEventListener('click', closeCategory);
+
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', () => openCategory(link.dataset.cat));
+});
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  currentQuery = e.target.value;
+  renderGrid(liveCache[currentCat] || [], false);
+});
+</script>
+</body>
+</html>
