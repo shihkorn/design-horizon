@@ -1,0 +1,11 @@
+# Netlify configuration for Design Horizon
+# No build step needed - pure HTML/CSS/JS
+
+[build]
+  publish = "."
+  command = ""
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
